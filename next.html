@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>สำหรับเธอ 💖</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Itim',cursive;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6ec,#c2f0ff,#ffe6fa);
+}
+
+/* หัวใจลอย */
+
+.heart{
+position:absolute;
+color:#ff6fa5;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+/* การ์ด */
+
+.card{
+
+width:350px;
+padding:40px;
+border-radius:30px;
+text-align:center;
+
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(20px);
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.2);
+
+animation:fade 1.5s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+}
+
+}
+
+/* ตัวการ์ตูน */
+
+.character{
+
+font-size:80px;
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0)
+}
+
+50%{
+transform:translateY(-15px)
+}
+
+}
+
+/* ข้อความ */
+
+h1{
+margin-top:10px;
+color:#ff4fa3;
+}
+
+p{
+margin-top:15px;
+font-size:18px;
+color:#444;
+}
+
+/* ปุ่ม */
+
+button{
+
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff6fa5;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+background:#ff4f95;
+
+}
+
+/* แสง */
+
+.glow{
+
+position:absolute;
+width:300px;
+height:300px;
+background:#ffd6f4;
+filter:blur(120px);
+z-index:-1;
+
+}
+
+.g1{
+top:-50px;
+left:-50px;
+}
+
+.g2{
+bottom:-50px;
+right:-50px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<div class="card">
+
+<div class="character">🐰</div>
+
+<h1>เธอเก่งมากเลยนะ 💖</h1>
+
+<p>
+ถ้าวันนี้เธอเหนื่อย<br>
+พักก่อนก็ได้นะ<br><br>
+เรายังอยู่ข้างเธอเสมอ ✨
+</p>
+
+<button onclick="next()">กดตรงนี้สิ 💕</button>
+
+</div>
+
+
+<script>
+
+/* หัวใจลอย */
+
+function hearts(){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="💖"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.fontSize=(Math.random()*20+10)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+
+heart.remove()
+
+},6000)
+
+}
+
+setInterval(hearts,400)
+
+
+
+function next(){
+
+window.location.href="love.html"
+
+}
+
+</script>
+
+</body>
+</html>

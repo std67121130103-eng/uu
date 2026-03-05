@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สำหรับเธอ 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Itim',cursive;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:linear-gradient(-45deg,
+#ffd6ec,
+#ffe6fa,
+#d6f0ff,
+#fff0f7);
+
+background-size:400% 400%;
+animation:bgmove 12s infinite alternate;
+}
+
+/* พื้นหลังเคลื่อน */
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+/* กล่อง */
+
+.box{
+background:rgba(255,255,255,0.45);
+backdrop-filter:blur(20px);
+padding:60px;
+border-radius:30px;
+text-align:center;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,0.2),
+0 0 40px rgba(255,105,180,0.4);
+
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+}
+}
+
+/* ตัวการ์ตูน */
+
+.cute{
+font-size:110px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-18px)}
+}
+
+h1{
+color:#ff4fa3;
+font-size:42px;
+margin-top:10px;
+}
+
+p{
+margin-top:20px;
+font-size:20px;
+color:#444;
+line-height:1.6;
+}
+
+/* หัวใจ */
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh) scale(1.6);
+opacity:0;
+}
+
+}
+
+/* ดาว */
+
+.star{
+position:absolute;
+color:white;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.3}
+50%{opacity:1}
+}
+
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<div class="cute">🐰💗</div>
+
+<h1>ถ้าเหนื่อยยย</h1>
+
+<p>
+อย่าลืมยังมีพี่<br>
+อยู่ข้างหนูเสมอ<br>
+ไม่ว่าจะวันดีหรือวันเหนื่อย 💕
+</p>
+
+</div>
+
+<script>
+
+/* หัวใจลอย */
+
+function heart(){
+
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="💗"
+
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(()=>{
+h.remove()
+},6000)
+
+}
+
+setInterval(heart,400)
+
+
+/* ดาว */
+
+function star(){
+
+let s=document.createElement("div")
+s.className="star"
+s.innerHTML="✨"
+
+s.style.left=Math.random()*100+"vw"
+s.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(s)
+
+setTimeout(()=>{
+s.remove()
+},3000)
+
+setInterval(star,700)
+
+
+
+
+}
+</script>
+
+</body>
+</html>

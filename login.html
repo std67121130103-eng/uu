@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+overflow:hidden;
+
+}
+
+/* วิดีโอพื้นหลัง */
+
+video{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+z-index:-1;
+
+filter:brightness(0.6);
+
+}
+
+/* กล่อง login */
+
+.login-box{
+
+width:90%;
+max-width:380px;
+
+padding:35px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,0.4);
+
+box-shadow:
+0 20px 80px rgba(0,0,0,0.6),
+inset 0 0 20px rgba(255,255,255,0.3);
+
+text-align:center;
+
+}
+
+/* input */
+
+.input-box{
+margin:15px 0;
+}
+
+input{
+
+width:100%;
+padding:12px;
+
+border:none;
+outline:none;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.25);
+
+color:white;
+
+border:1px solid rgba(255,255,255,0.4);
+
+}
+
+/* ปุ่ม */
+
+button{
+
+margin-top:20px;
+
+width:100%;
+padding:14px;
+
+border:none;
+
+border-radius:40px;
+
+background:linear-gradient(45deg,#ff7eb3,#65d6ff);
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* หน้าโหลด */
+
+.loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+flex-direction:column;
+
+background:rgba(0,0,0,0.8);
+
+backdrop-filter:blur(15px);
+
+opacity:0;
+pointer-events:none;
+
+transition:0.6s;
+
+}
+
+/* กล่องโหลด */
+
+.load-box{
+
+padding:40px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,0.3);
+
+text-align:center;
+
+box-shadow:
+0 30px 100px rgba(0,0,0,0.8);
+
+transform-style:preserve-3d;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+/* ลอย */
+
+@keyframes float{
+
+0%{transform:translateY(0) rotateX(0)}
+50%{transform:translateY(-10px) rotateX(10deg)}
+100%{transform:translateY(0) rotateX(0)}
+
+}
+
+/* ตัวละคร */
+
+.character{
+
+font-size:60px;
+
+margin-top:15px;
+
+animation:walk 2s infinite;
+
+}
+
+/* เดิน */
+
+@keyframes walk{
+
+0%{transform:translateX(-10px)}
+50%{transform:translateX(10px)}
+100%{transform:translateX(-10px)}
+
+}
+
+/* แถบโหลด */
+
+.progress{
+
+margin-top:20px;
+
+height:8px;
+width:200px;
+
+background:#333;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.bar{
+
+height:100%;
+
+width:0%;
+
+background:linear-gradient(90deg,#ff7eb3,#65d6ff);
+
+animation:load 3s forwards;
+
+}
+
+@keyframes load{
+
+0%{width:0}
+100%{width:100%}
+
+}
+
+/* ดาวลอย */
+
+.star{
+
+position:fixed;
+
+color:white;
+
+animation:starMove 6s linear infinite;
+
+}
+
+@keyframes starMove{
+
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop>
+<source src="1.mp4" type="video/mp4">
+</video>
+
+<div class="login-box">
+
+<h2>💖 Login 💖</h2>
+
+<div class="input-box">
+<input type="text" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input type="password" placeholder="Password">
+</div>
+
+<button onclick="startLoad()">เข้าสู่ระบบ</button>
+
+</div>
+
+<!-- หน้าโหลด -->
+
+<div class="loader" id="loader">
+
+<div class="load-box">
+
+<h3>กำลังพาเธอเข้าเว็บ...</h3>
+
+<div class="character">🐱</div>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* เอฟเฟกต์ดาว */
+
+setInterval(()=>{
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.innerHTML="✨"
+
+star.style.left=Math.random()*100+"%"
+
+star.style.bottom="-20px"
+
+star.style.fontSize=(10+Math.random()*20)+"px"
+
+document.body.appendChild(star)
+
+setTimeout(()=>{
+star.remove()
+},6000)
+
+},300)
+
+/* โหลด */
+
+function startLoad(){
+
+let loader=document.getElementById("loader")
+
+loader.style.opacity="1"
+loader.style.pointerEvents="all"
+
+setTimeout(()=>{
+
+window.location="home.html"
+
+},3000)
+
+}
+
+</script>
+
+</body>
+</html>
